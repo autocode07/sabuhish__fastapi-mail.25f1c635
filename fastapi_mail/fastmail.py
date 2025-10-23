@@ -53,16 +53,6 @@ class FastMail(_MailMixin):
     async def get_mail_template(self, env_path, template_name):
         return env_path.get_template(template_name)
 
-    @staticmethod
-    def make_dict(data):
-        try:
-            return dict(data)
-        except ValueError:
-            raise ValueError(
-                f'Unable to build template data dictionary - {type(data)} '
-                'is an invalid source data type'
-            )
-
     async def __prepare_message(self, message: MessageSchema, template=None):
         if template is not None:
             template_body = message.template_body
