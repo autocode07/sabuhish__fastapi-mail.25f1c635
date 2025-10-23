@@ -121,7 +121,8 @@ class MailMsg:
         return self._message().as_bytes()
 
     def __str__(self):
-        return self.as_string()
+        """TODO: Implement this function"""
+        return self._message().as_string()
 
     def __bytes__(self):
         return self.as_bytes()
