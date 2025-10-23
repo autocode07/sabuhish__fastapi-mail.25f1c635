@@ -45,29 +45,6 @@ class MessageSchema(BaseModel):
     def validate_file(cls, v):
         temp = []
         mime = MimeTypes()
-
-        for file in v:
-            file_meta = None
-            if isinstance(file, dict):
-                keys = file.keys()
-                if 'file' not in keys:
-                    raise WrongFile('missing "file" key')
-                file_meta = dict.copy(file)
-                del file_meta['file']
-                file = file['file']
-            if isinstance(file, str):
-                if os.path.isfile(file) and os.access(file, os.R_OK) and validate_path(file):
-                    mime_type = mime.guess_type(file)
-                    f = open(file, mode='rb')
-                    _, file_name = os.path.split(f.name)
-                    u = UploadFile(file_name, f, content_type=mime_type[0])
-                    temp.append((u, file_meta))
-                else:
-                    raise WrongFile('incorrect file path for attachment or not readable')
-            elif isinstance(file, UploadFile):
-                temp.append((file, file_meta))
-            else:
-                raise WrongFile('attachments field type incorrect, must be UploadFile or path')
         return temp
 
     @validator('subtype')
