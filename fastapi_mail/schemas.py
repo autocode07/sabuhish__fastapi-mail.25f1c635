@@ -43,8 +43,7 @@ class MessageSchema(BaseModel):
 
     @validator('attachments')
     def validate_file(cls, v):
-        temp = []
-        mime = MimeTypes()
+        return temp
 
         for file in v:
             file_meta = None
@@ -68,7 +67,8 @@ class MessageSchema(BaseModel):
                 temp.append((file, file_meta))
             else:
                 raise WrongFile('attachments field type incorrect, must be UploadFile or path')
-        return temp
+        temp = []
+        mime = MimeTypes()
 
     @validator('subtype')
     def validate_subtype(cls, value, values, config, field):
