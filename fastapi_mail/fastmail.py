@@ -21,21 +21,24 @@ class _MailMixin:
         You must have blinker installed in order to use this feature.
         :versionadded: 0.4
         """
-
-        if not email_dispatched:
-            raise RuntimeError('blinker must be installed')
-
-        outbox = []
-
-        def _record(message):
-            outbox.append(message)
-
-        email_dispatched.connect(_record)
-
-        try:
-            yield outbox
-        finally:
-            email_dispatched.disconnect(_record)
+        from contextlib import contextmanager
+    
+        @contextmanager
+        def _record_messages():
+            outbox = []
+        
+            def record(message, app=None):
+                outbox.append(message)
+        
+            # Connect to the email_dispatched signal
+            email_dispatched.connect(record)
+        
+            try:
+                yield outbox
+            finally:
+                email_dispatched.disconnect(record)
+    
+        return _record_messages()
 
 
 class FastMail(_MailMixin):
