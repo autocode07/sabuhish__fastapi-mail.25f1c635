@@ -120,8 +120,5 @@ class MailMsg:
     def as_bytes(self):
         return self._message().as_bytes()
 
-    def __str__(self):
-        return self.as_string()
-
     def __bytes__(self):
         return self.as_bytes()
